@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zuki's Service</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #000 url('generated-grid.png'); /* placeholder */
+            background-size: cover;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            margin-top: 40px;
+            font-size: 48px;
+            font-weight: 800;
+            text-decoration: underline;
+        }
+
+        .wrapper {
+            margin-top: 40px;
+            background: rgba(0,0,0,0.75);
+            padding: 40px;
+            border-radius: 20px;
+            width: 420px;
+            box-shadow: 0 0 25px rgba(255,255,255,0.08);
+            text-align: center;
+        }
+
+        .wrapper h2 {
+            font-size: 26px;
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn {
+            background: #0f0f0f;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid #222;
+            cursor: pointer;
+            font-size: 17px;
+            transition: 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn span {
+            opacity: 0.7;
+            font-size: 12px;
+        }
+
+        .btn:hover {
+            background: #1c1c1c;
+        }
+
+        .arrow {
+            font-weight: bold;
+            opacity: 0.6;
+        }
+
+        #urlInput {
+            margin-top: 20px;
+            width: 90%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #181818;
+            border-radius: 12px;
+            display: none;
+            word-break: break-all;
+        }
+    .discord-btn {
+    margin-top: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: #5865F2;
+    color: white;
+    font-size: 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 0 15px rgba(88,101,242,0.3);
+    opacity: 0;
+    animation: slideIn 0.7s ease forwards, pulse 2.5s infinite ease-in-out;
+}
+.discord-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 0 30px rgba(88,101,242,0.7);
+}
+.discord-icon {
+    width: 24px;
+    height: 24px;
+    filter: invert(1);
+}
+@keyframes slideIn {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 15px rgba(88,101,242,0.4); }
+    50% { transform: scale(1.07); box-shadow: 0 0 35px rgba(88,101,242,0.9); }
+    100% { transform: scale(1); box-shadow: 0 0 15px rgba(88,101,242,0.4); }
+}
+    50% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+.discord-btn {
+    animation: slideIn 0.7s ease forwards, pulse 2.5s infinite ease-in-out, floaty 4s infinite ease-in-out;
+}
+@keyframes floaty {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<h1>Zuki's Service</h1>
+
+<div class="wrapper">
+    <h2>Select URL Shortener</h2>
+
+    <input type="text" id="urlInput" placeholder="Enter URL to shorten...">
+
+    <div class="grid">
+        <div class="btn" onclick="shorten('https://is.gd/create.php?format=simple&url=')">
+            is.gd <span>Fast & Reliable</span> <div class="arrow">→</div>
+        </div>
+        <div class="btn" onclick="shorten('https://tinyurl.com/api-create.php?url=')">
+            TinyURL <span>Works 100%</span> <div class="arrow">→</div>
+        </div>
+    </div>
+        </div>
+        <div class="btn" onclick="shorten('https://tinyurl.com/api-create.php?url=')">
+            tiny.cc <div class="arrow">→</div>
+        </div>
+        <div class="btn" onclick="shorten('https://clck.ru/--?url=')">
+            click.ly <div class="arrow">→</div>
+        </div>
+        <div class="btn" onclick="shorten('https://tny.im/yourls-api.php?action=shorturl&format=simple&url=')">
+            shorter.me <div class="arrow">→</div>
+        </div>
+        <div class="btn" onclick="shorten('https://is.gd/create.php?format=simple&url=')">
+            shorter.gg <div class="arrow">→</div>
+        </div>
+        <div class="btn" onclick="shorten('https://tinyurl.com/api-create.php?url=')">
+            spoo.me <div class="arrow">→</div>
+        </div>
+        <div class="btn" onclick="shorten('https://clck.ru/--?url=')">
+            shorturl.asia <div class="arrow">→</div>
+        </div>
+        <div class="btn" onclick="shorten('https://is.gd/create.php?format=simple&url=')">
+            reurl.cc <div class="arrow">→</div>
+        </div>
+        <div class="btn" onclick="shorten('https://tinyurl.com/api-create.php?url=')">
+            href.li <div class="arrow">→</div>
+        </div>
+        <div class="btn" onclick="shorten('https://tinyurl.com/api-create.php?url=')">
+            TinyURL <div class="arrow">→</div>
+        </div>
+    </div>
+
+    <div id="output"></div>
+
+    <a href="https://discord.gg/97XyMGDyTk" target="_blank" class="discord-btn">
+    <img src="https://raw.githubusercontent.com/encharm/Font-Awesome-SVG-PNG/master/black/png/64/discord.png" class="discord-icon"> Join Discord
+</a>
+
+</div>
+
+<style>
+.discord-btn {
+    margin-top: 30px;
+    display: inline-block;
+    padding: 14px 24px;
+    background: #5865F2;
+    color: white;
+    font-size: 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 0 15px rgba(88,101,242,0.3);
+}
+.discord-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 0 25px rgba(88,101,242,0.5);
+}
+</style>
+
+<script>
+async function shorten(apiBase) {
+    const url = document.getElementById("urlInput").value;
+    const output = document.getElementById("output");
+
+    if (!url.trim()) {
+        output.style.display = "block";
+        output.innerHTML = "⚠️ Please enter a URL.";
+        return;
+    }
+
+    try {
+        const response = await fetch(apiBase + encodeURIComponent(url));
+        const shortUrl = await response.text();
+
+        output.style.display = "block";
+        output.innerHTML = `<b>Shortened URL:</b><br><a href="${shortUrl}" target="_blank" style="color:#58a6ff">${shortUrl}</a>`;
+    } catch (err) {
+        output.style.display = "block";
+        output.innerHTML = "❌ Error creating short URL.";
+    }
+}
+</script>
+
+</body>
+</html>
